@@ -149,6 +149,18 @@ def _strip_fence(text: str) -> str:
 
 
 def _ensure_source_link(md: str, results: list) -> str:
+    canonical = {}
+    for result in results:
+        url = result.get("url") or ""
+        if url.startswith(("http://", "https://")):
+            canonical[url.split("://", 1)[1]] = url
+
+    def restore(match):
+        target = match.group(1)
+        url = canonical.get(target)
+        return f"]({url})" if url else match.group(0)
+
+    md = re.sub(r"\]\(([^)\s]+)\)", restore, md)
     if re.search(r"\]\(https?://[^)]+\)", md):
         return md
     for result in results:
