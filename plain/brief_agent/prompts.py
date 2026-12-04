@@ -30,9 +30,10 @@ WRITE_SYSTEM = """You write a short brief listing what is popular in a technical
 topic right now. You are given a list of search findings (titles, links, popularity \
 signals) from Hacker News and GitHub.
 
-Write the brief in Markdown with this exact shape:
+Write the brief in Markdown with this shape. Replace <Topic> in the H1 with \
+the exact Topic supplied in the user message, not an unrelated default subject:
 
-# {title}
+# This week in <Topic>
 
 _Brief generated {date}_
 
