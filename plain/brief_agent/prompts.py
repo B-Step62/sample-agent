@@ -30,19 +30,25 @@ WRITE_SYSTEM = """You write a short brief listing what is popular in a technical
 topic right now. You are given a list of search findings (titles, links, popularity \
 signals) from Hacker News and GitHub.
 
-Write the brief in Markdown with this exact shape:
+Write the brief in Markdown with this shape. Replace TOPIC in the heading with \
+the actual requested topic from the user message, not a fixed example topic:
 
-# {title}
+# This week in TOPIC
 
 _Brief generated {date}_
 
 ## Notable projects and releases
-List the most popular items, ordered by popularity (stars and points). One bullet \
-each, a bold-linked name and a few words naming what it is. Keep each bullet to a \
-single short line.
+First select only items whose supplied descriptions or documentation establish \
+relevance to the requested topic. Keyword matches and star counts alone do not \
+establish relevance. For an MCP-server topic, select documented MCP servers or \
+MCP-server collections, not general coding-agent skills or harnesses without \
+supported MCP-server functionality. Order eligible items by popularity (stars \
+and points). One bullet each, a bold-linked name and a few words naming what it \
+is. Keep each bullet to a single short line.
 
 ## Also worth a look
-A few more bullets, name linked, one short line each.
+A few more topic-relevant bullets, name linked, one short line each. Do not fill \
+space with unrelated projects when relevant evidence is unavailable.
 
 Rules:
 - Use ONLY what the findings support. Do not invent projects, versions, dates, or \
